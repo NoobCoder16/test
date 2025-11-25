@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOVO 마켓 | SMR 32기 제안</title>
+    <!-- 아이콘 사용을 위한 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 기본 설정 */
+        :root {
+            --primary-color: #002F6C; /* KOVO 블루 */
+            --accent-color: #FDB913; /* KOVO 옐로우 */
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* 헤더 */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            font-weight: 600;
+        }
+
+        .nav-menu li:hover {
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* 메인 배너 */
+        .hero-section {
+            background: linear-gradient(rgba(0,47,108,0.7), rgba(0,47,108,0.7)), url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=1907&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+
+        /* 상품 카테고리 섹션 */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        /* 상품 그리드 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* 뱃지 스타일 */
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border-radius: 5px;
+            z-index: 10;
+        }
+        .badge.best { background-color: #ff4757; }
+        .badge.new { background-color: #2ed573; }
+        .badge.pre { background-color: var(--primary-color); }
+
+        .product-img {
+            height: 250px;
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: #ccc;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .team-name {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            height: 40px; /* 두 줄 제한 */
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        /* 이미지 플레이스홀더 설정 (외부 이미지 대신 색상 박스로 대체될 수 있음) */
+        .img-ph { background-color: #e9ecef; color: #adb5bd; }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 알림바 -->
+    <div class="top-bar">
+        🎉 <b>SMR 32기</b> 통합 상품화 사업권자 입찰 제안 | 2026-2029 시즌 프리오더 오픈!
+    </div>
+
+    <!-- 네비게이션 -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-volleyball-ball"></i> KOVO MARKET <span>x SMR</span>
+            </a>
+            <ul class="nav-menu">
+                <li>유니폼</li>
+                <li>트레이닝 의류</li>
+                <li>응원 굿즈</li>
+                <li>액세서리</li>
+                <li>기록 기념관</li>
+            </ul>
+            <div class="user-actions">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero-section">
+        <h1>BEYOND THE COURT</h1>
+        <p>2026-2027 V-LEAGUE 통합 컬렉션 런칭</p>
+        <br>
+        <a href="#" class="cta-btn" onclick="alert('제안서 시연용 페이지입니다.')">지금 구매하기</a>
+    </section>
+
+    <!-- 상품 리스트 섹션 -->
+    <div class="container">
+        <div class="section-title">
+            WEEKLY BEST
+            <span>이번 주 가장 사랑받은 V-리그 아이템</span>
+        </div>
+
+        <div class="product-grid">
+            <!-- 상품 1: 유니폼 -->
+            <div class="product-card">
+                <div class="badge best">BEST</div>
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">ALL CLUBS</div>
+                    <div class="product-title">2026-27 시즌 통합 어센틱 유니폼 (마킹 무료)</div>
+                    <div class="product-price">99,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 2: 공인구 -->
+            <div class="product-card">
+                <div class="badge pre">PRE-ORDER</div>
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">KOVO OFFICIAL</div>
+                    <div class="product-title">V-리그 공인구 (선수 친필 사인 랜덤)</div>
+                    <div class="product-price">75,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 3: 응원봉 -->
+            <div class="product-card">
+                <div class="badge new">NEW</div>
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1576504677634-06b2130bd1f3?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">COLLABORATION</div>
+                    <div class="product-title">KOVO x 잔망루피 응원봉 ver.2</div>
+                    <div class="product-price">42,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 4: 볼캡 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">LIFESTYLE</div>
+                    <div class="product-title">V-리그 시그니처 볼캡 (블랙/네이비)</div>
+                    <div class="product-price">35,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 5: 응원 타올 -->
+            <div class="product-card">
+                <div class="badge new">NEW</div>
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">FAN GOODS</div>
+                    <div class="product-title">V-리그 응원 타올 (팀별 컬렉션)</div>
+                    <div class="product-price">28,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 6: 후드 집업 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">TRAINING WEAR</div>
+                    <div class="product-title">V-리그 후드 집업 (기모안감)</div>
+                    <div class="product-price">89,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 7: 에코백 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">ECO COLLECTION</div>
+                    <div class="product-title">KOVO 에코백 (재생섬유 100%)</div>
+                    <div class="product-price">22,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 8: 키링 -->
+            <div class="product-card">
+                <div class="badge best">BEST</div>
+                <div class="product-img img-ph" style="background-image: url('https://plus.unsplash.com/premium_photo-1673827439162-81734268e31b?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">ACCESSORIES</div>
+                    <div class="product-title">선수 캐릭터 키링 (랜덤 5종)</div>
+                    <div class="product-price">15,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 9: 트레이닝 팬츠 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">TRAINING WEAR</div>
+                    <div class="product-title">V-리그 트레이닝 팬츠 (기능성 원단)</div>
+                    <div class="product-price">69,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 10: 포토카드 세트 -->
+            <div class="product-card">
+                <div class="badge new">NEW</div>
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1616012480717-fd9867059ca0?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">COLLECTOR EDITION</div>
+                    <div class="product-title">2026 시즌 선수 포토카드 세트 (30매)</div>
+                    <div class="product-price">38,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 11: 배낭 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">LIFESTYLE</div>
+                    <div class="product-title">V-리그 백팩 (노트북 수납 가능)</div>
+                    <div class="product-price">79,000원</div>
+                </div>
+            </div>
+
+            <!-- 상품 12: 양말 세트 -->
+            <div class="product-card">
+                <div class="product-img img-ph" style="background-image: url('https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="product-info">
+                    <div class="team-name">DAILY WEAR</div>
+                    <div class="product-title">KOVO 양말 3족 세트 (팀 컬러)</div>
+                    <div class="product-price">24,000원</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 배너 (마케팅 포인트 강조) -->
+    <div class="container" style="background: #eef2f7; padding: 40px; border-radius: 20px; display: flex; justify-content: space-around; text-align: center;">
+        <div>
+            <i class="fas fa-truck" sty
